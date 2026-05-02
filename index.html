@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>光电催化前沿报道 | Top-Journal Energy Brief</title>
+  <style>
+    :root {
+      --ink: #0c1116;
+      --ink-2: #131b22;
+      --paper: #f3f5f2;
+      --panel: #ffffff;
+      --muted: #6a737b;
+      --line: #d9ded8;
+      --gold: #d7ad4b;
+      --teal: #0e8c8f;
+      --blue: #1b6d9b;
+      --copper: #b46939;
+      --green: #557c5c;
+      --red: #b8443d;
+      --shadow: 0 22px 55px rgba(11, 17, 22, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .topbar {
+      position: fixed;
+      z-index: 10;
+      top: 0;
+      left: 0;
+      right: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(12, 17, 22, 0.76);
+      backdrop-filter: blur(18px);
+      color: white;
+    }
+
+    .topbar-inner {
+      width: min(1240px, calc(100% - 40px));
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 12px;
+      height: 28px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, var(--gold), var(--teal));
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .hero {
+      min-height: 94vh;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      background: var(--ink);
+      color: white;
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 118px max(32px, calc((100vw - 1240px) / 2)) 80px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      width: fit-content;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid rgba(215, 173, 75, 0.42);
+      border-radius: 999px;
+      color: #f0d58c;
+      background: rgba(215, 173, 75, 0.08);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 26px 0 20px;
+      max-width: 760px;
+      font-size: clamp(43px, 6.7vw, 92px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .hero-lead {
+      max-width: 700px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: clamp(17px, 1.8vw, 21px);
+    }
+
+    .hero-data {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 42px;
+      max-width: 760px;
+    }
+
+    .hero-stat {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      padding: 17px;
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 28px;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .hero-stat span {
+      display: block;
+      margin-top: 8px;
+      color: rgba(255, 255, 255, 0.62);
+      font-size: 13px;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 580px;
+    }
+
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--ink) 0%, rgba(12, 17, 22, 0.16) 42%, rgba(12, 17, 22, 0) 100%);
+      pointer-events: none;
+    }
+
+    .hero-visual img {
+      filter: saturate(0.95) contrast(1.05);
+    }
+
+    main {
+      width: min(1240px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 72px 0 80px;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.78fr) minmax(300px, 1fr);
+      gap: 44px;
+      align-items: end;
+      margin-bottom: 26px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 4.3vw, 56px);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .gate {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--line);
+      box-shadow: var(--shadow);
+      margin-bottom: 66px;
+    }
+
+    .gate-item {
+      min-height: 130px;
+      padding: 20px;
+      background: var(--panel);
+    }
+
+    .gate-item b {
+      display: block;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .gate-item strong {
+      display: block;
+      color: var(--ink);
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .gate-item span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    .feature-card,
+    .mini-card,
+    .article-card,
+    .source-panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      overflow: hidden;
+    }
+
+    .feature-card {
+      min-height: 620px;
+      display: grid;
+      grid-template-rows: 365px 1fr;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-body {
+      padding: 28px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 25px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #e8efed;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .pill.gold {
+      background: #f3e8ca;
+      color: #8a5b11;
+    }
+
+    .pill.blue {
+      background: #e4edf3;
+      color: var(--blue);
+    }
+
+    .pill.copper {
+      background: #f1e6df;
+      color: var(--copper);
+    }
+
+    .pill.dark {
+      background: var(--ink);
+      color: white;
+    }
+
+    h3 {
+      margin: 0 0 12px;
+      font-size: clamp(22px, 3vw, 34px);
+      line-height: 1.13;
+      letter-spacing: 0;
+    }
+
+    .feature-body p,
+    .mini-card p,
+    .article-card p,
+    .source-panel p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .link-line {
+      display: inline-flex;
+      margin-top: 22px;
+      color: var(--teal);
+      font-weight: 850;
+    }
+
+    .stack {
+      display: grid;
+      gap: 22px;
+    }
+
+    .mini-card {
+      display: grid;
+      grid-template-columns: 42% 58%;
+      min-height: 299px;
+    }
+
+    .mini-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mini-body h3 {
+      font-size: 23px;
+    }
+
+    .article-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 22px;
+      margin-bottom: 72px;
+    }
+
+    .article-card {
+      min-height: 360px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .article-card h3 {
+      font-size: 24px;
+    }
+
+    .article-card .link-line {
+      margin-top: auto;
+      padding-top: 20px;
+    }
+
+    .matrix {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 22px;
+      margin-bottom: 72px;
+    }
+
+    .figure-panel {
+      border-radius: 8px;
+      overflow: hidden;
+      min-height: 510px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .insight-panel {
+      background: var(--ink);
+      color: white;
+      border-radius: 8px;
+      padding: 34px;
+    }
+
+    .insight-panel h2 {
+      font-size: clamp(28px, 3.5vw, 48px);
+    }
+
+    .insight-list {
+      display: grid;
+      gap: 18px;
+      margin: 30px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .insight-list li {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .insight-list li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .num {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      background: rgba(215, 173, 75, 0.15);
+      color: #f0d58c;
+      font-weight: 900;
+    }
+
+    .insight-list strong {
+      display: block;
+      margin-bottom: 5px;
+      color: white;
+    }
+
+    .insight-list span {
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .source-panel {
+      margin-top: 20px;
+      overflow: auto;
+    }
+
+    table {
+      width: 100%;
+      min-width: 900px;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 16px 18px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: #e8ece7;
+      color: #354047;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td a {
+      color: var(--teal);
+      font-weight: 800;
+    }
+
+    .note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer {
+      padding: 44px 0 70px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 1020px) {
+      .hero,
+      .feature-grid,
+      .matrix {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 460px;
+        order: -1;
+      }
+
+      .hero-copy {
+        padding-top: 38px;
+      }
+
+      .gate,
+      .article-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .section-head {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner {
+        width: min(100% - 28px, 1240px);
+      }
+
+      nav {
+        display: none;
+      }
+
+      .hero-data,
+      .gate,
+      .article-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy,
+      main {
+        width: min(100% - 28px, 1240px);
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .hero-visual {
+        min-height: 380px;
+      }
+
+      .mini-card {
+        grid-template-columns: 1fr;
+      }
+
+      .mini-card .image-wrap {
+        min-height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark"></span>
+        <span>PEC Energy Brief</span>
+      </a>
+      <nav aria-label="页面导航">
+        <a href="#reports">顶刊报道</a>
+        <a href="#analysis">趋势判断</a>
+        <a href="#sources">来源</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="kicker">Updated 2026-05-02 · IF ≥ 15</span>
+      <h1>光电催化正在进入器件、界面与系统协同阶段</h1>
+      <p class="hero-lead">本页只收录 2025-2026 年顶级或高影响力期刊中的光电催化、人工光合成与太阳燃料相关报道。重点不再是堆材料名，而是界面电荷转移、光电极稳定性、CO2 多碳选择性和可放大反应器。</p>
+      <div class="hero-data">
+        <div class="hero-stat"><strong>6</strong><span>条顶刊报道与相邻高影响工作</span></div>
+        <div class="hero-stat"><strong>44.6+</strong><span>Nature Catalysis 2024 JIF</span></div>
+        <div class="hero-stat"><strong>60.1</strong><span>Nature Energy 2024 JIF</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="assets/pec-visual-1.png" alt="高级光电催化反应器科学插图">
+    </div>
+  </section>
+
+  <main>
+    <section id="gate">
+      <div class="section-head">
+        <h2>先设质量门槛，再谈最新报道</h2>
+        <p>上一版混入了影响因子较低的综述与普通期刊。新版按用户要求收紧：页面展示文献均来自 2024 Journal Impact Factor 高于 15 的期刊；Nature Communications、Chemical Science、Nanoscale、Catalysts、ChemComm 等不再作为主报道来源。</p>
+      </div>
+      <div class="gate">
+        <div class="gate-item"><b>Nature Reviews Materials</b><strong>86.2</strong><span>2024 JIF，系统级太阳燃料综述</span></div>
+        <div class="gate-item"><b>Nature Energy</b><strong>60.1</strong><span>2024 JIF，太阳水分解器件</span></div>
+        <div class="gate-item"><b>Nature Catalysis</b><strong>44.6</strong><span>2024 JIF，光/电催化机制</span></div>
+        <div class="gate-item"><b>Chem. Soc. Rev.</b><strong>39.3</strong><span>2024 JIF，CO2 转化放大综述</span></div>
+        <div class="gate-item"><b>Energy Environ. Sci.</b><strong>31</strong><span>2024 JIF，能源环境顶刊</span></div>
+      </div>
+    </section>
+
+    <section id="reports">
+      <div class="section-head">
+        <h2>顶刊分格报道</h2>
+        <p>采用能源领域学术网站常见的 editorial grid：一条主视觉报道，两条高权重并列卡片，下面给出机制、放大和相邻工程化方向。</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="image-wrap">
+            <img src="assets/pec-visual-2.png" alt="CO2 转化双铜位点科学插图">
+          </div>
+          <div class="feature-body">
+            <div class="meta-row">
+              <span class="pill dark">Nature Catalysis</span>
+              <span class="pill gold">2025</span>
+              <span class="pill copper">CO2 → C2H4</span>
+            </div>
+            <h3>嵌入式双铜位点把光生电子直接送入 C-C 偶联位点</h3>
+            <p>Nature Catalysis 2025 报道 reticular copper dual sites embedded with semiconductor particles，用原子级邻近双位点解决 CO2 到乙烯过程中“位点在表面、电子从体相长程迁移”的效率损失问题。它代表了光催化 CO2 多碳产物从材料筛选走向位点工程。</p>
+            <a class="link-line" href="https://www.nature.com/articles/s41929-025-01369-8" target="_blank" rel="noreferrer">打开顶刊报道</a>
+          </div>
+        </article>
+
+        <div class="stack">
+          <article class="mini-card">
+            <div class="image-wrap">
+              <img src="assets/pec-visual-3.png" alt="高压光电化学水分解反应器插图">
+            </div>
+            <div class="mini-body">
+              <div class="meta-row">
+                <span class="pill dark">Nature Energy</span>
+                <span class="pill blue">2025</span>
+              </div>
+              <h3>有机光活性层通过石墨保护进入非辅助水分解</h3>
+              <p>Nature Energy 报道 graphite-protected bulk heterojunction organic photoactive layers，实现高水氧化光电流与天级稳定性，并构建非辅助太阳水分解器件。</p>
+              <a class="link-line" href="https://www.nature.com/articles/s41560-025-01736-6" target="_blank" rel="noreferrer">查看文章</a>
+            </div>
+          </article>
+
+          <article class="mini-card">
+            <div class="image-wrap">
+              <img src="assets/pec-visual-1.png" alt="太阳燃料与 PEC 反应器插图">
+            </div>
+            <div class="mini-body">
+              <div class="meta-row">
+                <span class="pill dark">Nature Catalysis</span>
+                <span class="pill gold">2026</span>
+              </div>
+              <h3>PEC 研究需要同时看半导体、助催化剂和电解质</h3>
+              <p>Nature Catalysis 2026 Research Highlight 指向“holistic view”：Ni/SiOx/n-Si 光阳极中 Fe 动态参与、纳米颗粒尺寸和电解质组成共同决定性能。</p>
+              <a class="link-line" href="https://www.nature.com/articles/s41929-026-01503-0" target="_blank" rel="noreferrer">查看文章</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="article-strip">
+        <article class="article-card">
+          <div class="meta-row">
+            <span class="pill dark">Nature Catalysis</span>
+            <span class="pill gold">2026</span>
+          </div>
+          <h3>分子尺度相互作用成为解释光/电催化界面的共同语言</h3>
+          <p>Perspective 把异相（光）电催化中的分子相互作用、局部环境、表面吸附和动态重构放到同一机制框架中，适合支撑 PEC 机理章节。</p>
+          <a class="link-line" href="https://www.nature.com/articles/s41929-026-01512-z" target="_blank" rel="noreferrer">Nature Catalysis</a>
+        </article>
+
+        <article class="article-card">
+          <div class="meta-row">
+            <span class="pill dark">Nature Reviews Materials</span>
+            <span class="pill gold">2025</span>
+          </div>
+          <h3>大型光催化水分解从材料效率转向系统共同愿景</h3>
+          <p>Nature Reviews Materials 综述指出，大规模太阳氢不仅需要高效材料，还需要模块、系统、流程和成本目标的共同定义。</p>
+          <a class="link-line" href="https://www.nature.com/articles/s41578-025-00823-0" target="_blank" rel="noreferrer">Nature Reviews Materials</a>
+        </article>
+
+        <article class="article-card">
+          <div class="meta-row">
+            <span class="pill dark">Energy Environ. Sci.</span>
+            <span class="pill blue">2025</span>
+          </div>
+          <h3>光生载流子动力学被用于提升 CO2 加氢光催化</h3>
+          <p>EES 2025 报道通过“internal and external cultivation”优化载流子行为，说明光驱 CO2 转化的核心仍是电荷产生、分离、迁移和表面反应协同。</p>
+          <a class="link-line" href="https://pubs.rsc.org/en/Content/ArticleLanding/2025/EE/D5EE00605H" target="_blank" rel="noreferrer">Energy & Environmental Science</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="analysis">
+      <div class="matrix">
+        <div class="figure-panel">
+          <img src="assets/pec-visual-3.png" alt="高级 PEC 反应器可视化">
+        </div>
+        <div class="insight-panel">
+          <h2>从顶刊信号看，2026 年光电催化的评价标准更苛刻</h2>
+          <ul class="insight-list">
+            <li><span class="num">1</span><div><strong>位点必须可解释</strong><span>仅给出高活性不够，顶刊更看重双位点、配位环境、表面重构和 operando 证据。</span></div></li>
+            <li><span class="num">2</span><div><strong>光电极要证明长期稳定</strong><span>石墨保护有机光活性层、Fe 调控 Ni/SiOx/n-Si 光阳极等工作都在回应稳定性问题。</span></div></li>
+            <li><span class="num">3</span><div><strong>CO2 转化要走向多碳与高通量</strong><span>光催化 C2H4 与电催化 C3+、安培级 CO2/CO 还原共同说明选择性和反应器工程正在合流。</span></div></li>
+            <li><span class="num">4</span><div><strong>系统边界被前移</strong><span>大型水分解综述强调从材料、组件、反应器到成本模型的统一指标，这会影响未来 PEC 论文的说服方式。</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources">
+      <div class="section-head">
+        <h2>文献与指标来源</h2>
+        <p>影响因子按 2024 Journal Impact Factor 页面列示；具体论文按 2025-2026 公开页面整理。相邻电催化/光催化工作只用于趋势判断，不混同为狭义 PEC 实验。</p>
+      </div>
+      <div class="source-panel">
+        <table>
+          <thead>
+            <tr>
+              <th>年份</th>
+              <th>期刊与 IF</th>
+              <th>报道主题</th>
+              <th>为什么保留</th>
+              <th>链接</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2026</td>
+              <td>Nature Catalysis · 44.6</td>
+              <td>Molecular-scale interactions in heterogeneous (photo)electrocatalysis</td>
+              <td>直接覆盖（光）电催化界面机制，是新版的机理支柱。</td>
+              <td><a href="https://www.nature.com/articles/s41929-026-01512-z" target="_blank" rel="noreferrer">Article</a></td>
+            </tr>
+            <tr>
+              <td>2026</td>
+              <td>Nature Catalysis · 44.6</td>
+              <td>A holistic view of PEC</td>
+              <td>直接以 photoelectrocatalysis 为主题，强调整体化 PEC 光阳极理解。</td>
+              <td><a href="https://www.nature.com/articles/s41929-026-01503-0" target="_blank" rel="noreferrer">Research Highlight</a></td>
+            </tr>
+            <tr>
+              <td>2025</td>
+              <td>Nature Catalysis · 44.6</td>
+              <td>Reticular copper dual sites for CO2-to-C2H4 photoreduction</td>
+              <td>太阳燃料 CO2 多碳选择性的顶刊实验报道。</td>
+              <td><a href="https://www.nature.com/articles/s41929-025-01369-8" target="_blank" rel="noreferrer">Article</a></td>
+            </tr>
+            <tr>
+              <td>2025</td>
+              <td>Nature Energy · 60.1</td>
+              <td>Graphite-protected organic photoactive layers for water splitting</td>
+              <td>直接对应太阳水分解光电极稳定性与非辅助器件。</td>
+              <td><a href="https://www.nature.com/articles/s41560-025-01736-6" target="_blank" rel="noreferrer">Article</a></td>
+            </tr>
+            <tr>
+              <td>2025</td>
+              <td>Nature Reviews Materials · 86.2</td>
+              <td>Materials and systems for large-scale photocatalytic water splitting</td>
+              <td>提供大型太阳氢系统的材料-反应器-流程边界。</td>
+              <td><a href="https://www.nature.com/articles/s41578-025-00823-0" target="_blank" rel="noreferrer">Review</a></td>
+            </tr>
+            <tr>
+              <td>2025</td>
+              <td>Energy & Environmental Science · 31</td>
+              <td>Carrier dynamics for photocatalytic CO2 hydrogenation</td>
+              <td>高 IF 能源期刊中关于光生载流子调控的 CO2 转化报道。</td>
+              <td><a href="https://pubs.rsc.org/en/Content/ArticleLanding/2025/EE/D5EE00605H" target="_blank" rel="noreferrer">Article</a></td>
+            </tr>
+            <tr>
+              <td>2025</td>
+              <td>Chemical Society Reviews · 39.3</td>
+              <td>Ampere-level electroreduction of CO2 and CO</td>
+              <td>作为 CO2 转化放大、传质和反应器工程的相邻参照。</td>
+              <td><a href="https://pubs.rsc.org/en/content/articlelanding/2025/cs/d4cs00863d" target="_blank" rel="noreferrer">Review</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">期刊指标来源：Nature Catalysis、Nature Energy、Nature Reviews Materials 官方 journal metrics 页面；RSC 的 Energy & Environmental Science 与 Chemical Society Reviews 官方期刊页面。</p>
+    </section>
+  </main>
+
+  <footer>
+    Top-journal energy research brief · Generated illustrations saved locally in assets/
+  </footer>
+</body>
+</html>
